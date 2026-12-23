@@ -1143,29 +1143,24 @@ svg[hidden] {
 .ag-ns-flat-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
   margin: 0;
   /* 第一部分 D5：避让宿主 Close 热区 */
   margin-inline-end: var(--ag-ns-close-safe-end, 12px);
   padding: 4px;
-  border-radius: 999px;
-  border: none;
-  background-color: var(--ag-ns-glass-track-bg);
-  /* 单层物理法线边缘亮线，无竖条纹栅格 */
-  background-image: var(--ag-glisse-track-rim, none);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  -webkit-backdrop-filter: var(--ag-ns-glass-track-backdrop);
-  backdrop-filter: var(--ag-ns-glass-track-backdrop);
-  box-shadow: var(--ag-ns-glass-track-shadow);
+  border-radius: 10px;
+  border: 1px solid var(--ag-ns-border, rgba(128, 128, 128, 0.18));
+  background: var(--ag-ns-card-bg, rgba(128, 128, 128, 0.08));
   isolation: isolate;
-  overflow: visible;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
 }
-.ag-ns-flat-tabs::before,
+.ag-ns-flat-tabs::before {
+  display: none;
+}
 .ag-ns-seg::before {
   content: "";
   position: absolute;
@@ -1314,15 +1309,15 @@ svg[hidden] {
   z-index: 2;
   appearance: none;
   min-width: 0;
-  min-height: 34px;
+  min-height: 32px;
   padding: 6px 10px;
   border: none;
-  border-radius: 999px;
+  border-radius: 7px;
   background: transparent;
-  color: var(--ag-ns-glass-tab-text);
+  color: var(--ag-ns-text-secondary, var(--ag-ns-glass-tab-text));
   font: inherit;
   font-size: 12.5px;
-  font-weight: var(--ag-host-font-weight, 350);
+  font-weight: 500;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -1334,24 +1329,18 @@ svg[hidden] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .ag-ns-flat-tab:hover {
-  color: var(--ag-ns-glass-tab-text-hover);
+  color: var(--ag-ns-text-primary, var(--ag-ns-glass-tab-text-hover));
+  background: rgba(128, 128, 128, 0.1);
 }
 .ag-ns-flat-tab.is-active,
-.ag-ns-flat-tab[aria-selected="true"],
-.ag-ns-flat-tab[data-glisse-hover="true"] {
-  color: var(--ag-ns-glass-tab-text-active);
-  font-weight: var(--ag-host-font-weight, 350);
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-.ag-ns-flat-tabs:not(.has-glass-pill) .ag-ns-flat-tab.is-active,
-.ag-ns-flat-tabs:not(.has-glass-pill) .ag-ns-flat-tab[aria-selected="true"] {
-  background: var(--ag-ns-glass-pill-bg);
-  box-shadow: var(--ag-ns-glass-pill-shadow);
+.ag-ns-flat-tab[aria-selected="true"] {
+  color: var(--ag-ns-text-primary, var(--ag-ns-glass-tab-text-active));
+  font-weight: 600;
+  background: var(--ag-ns-bg-content, rgba(128, 128, 128, 0.2));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 .ag-ns-flat-tab:focus-visible {
   outline: 2px solid var(--ag-ns-accent, var(--primary, #3274f6));
@@ -1799,20 +1788,17 @@ svg[hidden] {
   box-sizing: border-box;
   padding: 3px;
   gap: 2px;
-  border-radius: 999px;
-  border: none;
-  background-color: var(--ag-ns-glass-track-bg);
-  background-image: var(--ag-glisse-track-rim, none);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  -webkit-backdrop-filter: var(--ag-ns-glass-track-backdrop);
-  backdrop-filter: var(--ag-ns-glass-track-backdrop);
-  box-shadow: var(--ag-ns-glass-seg-track-shadow);
+  border-radius: 8px;
+  border: 1px solid var(--ag-ns-border, rgba(128, 128, 128, 0.2));
+  background: var(--ag-ns-card-bg, rgba(128, 128, 128, 0.08));
   isolation: isolate;
-  overflow: visible;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
+}
+.ag-ns-seg::before {
+  display: none !important;
 }
 .ag-ns-seg[data-glass-multiline="true"] {
   border-radius: 16px;
@@ -1864,35 +1850,31 @@ svg[hidden] {
   z-index: 2;
   border: none;
   background: transparent;
-  color: var(--ag-ns-glass-tab-text);
+  color: var(--ag-ns-text-secondary, var(--ag-ns-glass-tab-text));
   font-family: inherit;
   font-size: 12px;
-  font-weight: var(--ag-host-font-weight, 350);
+  font-weight: 500;
   line-height: 1;
   padding: 6px 11px;
-  border-radius: 999px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
-  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.ag-ns-seg-btn:hover { color: var(--ag-ns-glass-tab-text-hover); }
-
-.ag-ns-seg-btn.is-active,
-.ag-ns-seg-btn[data-glisse-hover="true"] {
-  background: var(--ag-ns-glass-pill-bg);
-  color: var(--ag-ns-glass-tab-text-active);
-  font-weight: var(--ag-host-font-weight, 350);
-  box-shadow: var(--ag-ns-glass-pill-shadow);
+.ag-ns-seg-btn:hover {
+  color: var(--ag-ns-text-primary, var(--ag-ns-glass-tab-text-hover));
+  background: rgba(128, 128, 128, 0.1);
 }
 
-.ag-ns-seg.has-slider .ag-ns-seg-btn.is-active,
-.ag-ns-seg.has-slider .ag-ns-seg-btn[data-glisse-hover="true"] {
-  background: transparent;
-  box-shadow: none;
+.ag-ns-seg-btn.is-active {
+  background: var(--ag-ns-bg-content, rgba(128, 128, 128, 0.22));
+  color: var(--ag-ns-text-primary, var(--ag-ns-glass-tab-text-active));
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 /* 统一布尔开关控件：轨道 40x22、滑块 18px、热区至少 40x24、零右侧暗边/缺口、宿主 Accent 与完整交互态 */
@@ -4428,13 +4410,10 @@ svg[hidden] {
 
   <div class="ag-ns-flat-tabs-sticky">
   <nav id="ag-ns-flat-tabs" class="ag-ns-flat-tabs" role="tablist" aria-label="Context Viewer 设置分类" data-i18n-aria="ns.flatTabs.aria">
-    <span class="ag-ns-glass-pill ag-glisse-thumb" aria-hidden="true"><span class="ag-ns-glass-pill-sheen"></span></span>
-    <button type="button" id="ag-ns-flat-tab-panel" class="ag-ns-flat-tab is-active" role="tab" aria-selected="true" data-ag-ns-flat-trigger="panel" data-i18n="ns.flatTab.panel">面板与顶栏</button>
-    <button type="button" id="ag-ns-flat-tab-sidebar" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="sidebar" data-i18n="ns.flatTab.sidebar">侧栏与对话</button>
-    <button type="button" id="ag-ns-flat-tab-visual" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="visual" data-i18n="ns.flatTab.visual">视觉与预测</button>
-    <button type="button" id="ag-ns-flat-tab-kernel" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="kernel" data-i18n="ns.flatTab.kernel">压缩与内核</button>
-    <button type="button" id="ag-ns-flat-tab-about" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="about" data-i18n="ns.flatTab.about">语言与关于</button>
-    <span class="ag-glisse-lens" aria-hidden="true"><span class="ag-glisse-rim"></span></span>
+    <button type="button" id="ag-ns-flat-tab-panel" class="ag-ns-flat-tab is-active" role="tab" aria-selected="true" data-ag-ns-flat-trigger="panel">面板与底栏</button>
+    <button type="button" id="ag-ns-flat-tab-sidebar" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="sidebar">统计与额度</button>
+    <button type="button" id="ag-ns-flat-tab-kernel" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="kernel">压缩与内核</button>
+    <button type="button" id="ag-ns-flat-tab-about" class="ag-ns-flat-tab" role="tab" aria-selected="false" data-ag-ns-flat-trigger="about">语言与关于</button>
   </nav>
   </div>
 
@@ -4462,26 +4441,6 @@ svg[hidden] {
       <button type="button" id="ag-ns-cat-glow" class="ag-ns-hub-item" data-ag-ns-cat="visual" role="listitem"><span class="ag-ns-hub-item-title" data-i18n="ns.cat.glow.title">输入框流光</span></button>
       <button type="button" id="ag-ns-cat-network" class="ag-ns-hub-item" data-ag-ns-cat="kernel" role="listitem"><span class="ag-ns-hub-item-title" data-i18n="ns.cat.network.title">网络与代理</span></button>
       <button type="button" id="ag-ns-cat-updates" class="ag-ns-hub-item" data-ag-ns-cat="about" role="listitem"><span class="ag-ns-hub-item-title" data-i18n="ns.cat.updates.title">更新与诊断</span></button>
-    </div>
-  </div>
-
-  <!-- 视觉与预测：输入框流光直达控制卡 -->
-  <div id="ag-ns-sec-composer-glow-inline" class="ag-ns-group" data-ag-ns-subpage="appearance" data-ag-ns-flat-tab="visual" hidden>
-    <h2 class="ag-ns-group-title" data-i18n="composerGlow.navLabel">输入框流光</h2>
-    <div class="ag-ns-card">
-      <div id="ag-ns-row-composer-glow-inline" class="ag-ns-shortcut-row is-switch-row" data-switch-row="composerGlowEnabled">
-        <div class="ag-ns-row-text">
-          <div id="ag-ns-title-composerGlowEnabled" class="ag-ns-row-title" data-i18n="composerGlow.enabled.title">开启输入框流光边框</div>
-          <div id="ag-ns-desc-composerGlowEnabled" class="ag-ns-row-desc" data-i18n="ns.cat.glow.desc">聊天输入框边缘四色流光、样式、触发时机、流动速度、色彩预设与高级光学参数</div>
-        </div>
-        <div class="ag-ns-control">
-          <button type="button" id="ag-ns-btn-open-composer-glow-tuning" class="ag-ns-btn" data-ag-ns-cat="composer-glow" data-i18n="ns.flat.openGlowTuning">参数调优</button>
-          <div class="ag-ns-switch-wrap">
-            <span id="ag-ns-status-composerGlowEnabled" class="ag-ns-switch-state" data-ag-ns-sw-status="composerGlowEnabled" aria-live="polite" hidden></span>
-            <button type="button" id="ag-ns-sw-composerGlowEnabled" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-switch="composerGlowEnabled" aria-labelledby="ag-ns-title-composerGlowEnabled" aria-describedby="ag-ns-desc-composerGlowEnabled"></button>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -4618,10 +4577,9 @@ svg[hidden] {
       </div>
     </div>` + (resolveStarBadgeHelper()?.buildStarBadgeSettingsCardHtml?.() || '') + `
   </div>
-` + (resolveTypingPredictionFxHelper()?.buildTypingPredictionSettingsHtml?.() || '') + (resolveDynamicBgHelper()?.buildDynamicBgSettingsHtml?.() || '') + `
 
-  <!-- 面板与顶栏：顶栏 -->
-  <div id="ag-ns-sec-topbar" class="ag-ns-group" data-group-area="topbar" data-ag-ns-subpage="topbar" data-ag-ns-flat-tab="panel">
+  <!-- 面板与顶栏：顶栏（已禁用） -->
+  <div id="ag-ns-sec-topbar" class="ag-ns-group" data-group-area="topbar" data-ag-ns-subpage="topbar" data-ag-ns-flat-tab="panel" hidden style="display:none">
     <h2 class="ag-ns-group-title" data-i18n="ns.group.topbar">顶栏</h2>
     <div class="ag-ns-card">
       <div id="ag-ns-row-topbar-usage-style" class="ag-ns-row">
@@ -4685,8 +4643,8 @@ svg[hidden] {
     </div>
   </div>
 
-  <!-- 视觉与预测：视图与状态装饰 -->
-  <div id="ag-ns-sec-visual-overlays" class="ag-ns-group" data-group-area="session" data-ag-ns-subpage="session" data-ag-ns-flat-tab="visual" hidden>
+  <!-- 视觉与预测：视图与状态装饰（已禁用） -->
+  <div id="ag-ns-sec-visual-overlays" class="ag-ns-group" data-group-area="session" data-ag-ns-subpage="session" data-ag-ns-flat-tab="visual" hidden style="display:none">
     <h2 class="ag-ns-group-title" data-i18n="ns.group.visualOverlays">视图与状态装饰</h2>
     <div class="ag-ns-card">
       <div id="ag-ns-row-session-four-views-enabled" class="ag-ns-row is-switch-row" data-switch-row="sessionFourViewsEnabled">
@@ -4784,10 +4742,10 @@ svg[hidden] {
   </div>
 
   <!-- 侧栏与对话：高频生产力功能 -->
-  <div id="ag-ns-sec-session" class="ag-ns-group" data-group-area="session" data-ag-ns-subpage="session" data-ag-ns-flat-tab="sidebar" hidden>
+  <div id="ag-ns-sec-session" class="ag-ns-group" data-group-area="session" data-ag-ns-subpage="session" data-ag-ns-flat-tab="sidebar" hidden style="display:none">
     <h2 class="ag-ns-group-title" data-i18n="ns.flatTab.sidebar">侧栏与对话</h2>
     <div class="ag-ns-card">
-      <div id="ag-ns-row-profile-home-enabled" class="ag-ns-row is-switch-row" data-switch-row="profileHomeEnabled">
+      <div id="ag-ns-row-profile-home-enabled" class="ag-ns-row is-switch-row" data-switch-row="profileHomeEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-profileHomeEnabled" class="ag-ns-row-title">个人 Token 用量主页</div>
           <div id="ag-ns-desc-profileHomeEnabled" class="ag-ns-row-desc">在主内容区提供独立个人用量主页与左起热力图，关闭后隐藏全部入口并移除页面</div>
@@ -4800,7 +4758,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-file-link-context-menu-enabled" class="ag-ns-row is-switch-row" data-switch-row="fileLinkContextMenuEnabled">
+      <div id="ag-ns-row-file-link-context-menu-enabled" class="ag-ns-row is-switch-row" data-switch-row="fileLinkContextMenuEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-fileLinkContextMenuEnabled" class="ag-ns-row-title">对话文件链接右键定位</div>
           <div id="ag-ns-desc-fileLinkContextMenuEnabled" class="ag-ns-row-desc">右键点击对话中的本地文件链接时提供安全打开、选择打开方式、文件夹定位与复制路径</div>
@@ -4813,7 +4771,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-ws-tree-ctx-menu" class="ag-ns-row is-switch-row" data-switch-row="workspaceFileTreeContextMenuEnabled">
+      <div id="ag-ns-row-ws-tree-ctx-menu" class="ag-ns-row is-switch-row" data-switch-row="workspaceFileTreeContextMenuEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-workspaceFileTreeContextMenuEnabled" class="ag-ns-row-title"></div>
           <div id="ag-ns-desc-workspaceFileTreeContextMenuEnabled" class="ag-ns-row-desc"></div>
@@ -4911,7 +4869,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-file-lightbox-enabled" class="ag-ns-row is-switch-row" data-switch-row="fileLightboxEnabled">
+      <div id="ag-ns-row-file-lightbox-enabled" class="ag-ns-row is-switch-row" data-switch-row="fileLightboxEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-fileLightboxEnabled" class="ag-ns-row-title" data-i18n="media.lightbox.title">启用图片与视频灯箱预览</div>
           <div id="ag-ns-desc-fileLightboxEnabled" class="ag-ns-row-desc" data-i18n="media.lightbox.desc">点击媒体链接、聊天附件或双击文件树图片视频时使用增强灯箱查看；关闭后完全放行宿主原生预览，独立于上方内联渲染设置。</div>
@@ -4923,7 +4881,7 @@ svg[hidden] {
           </div>
         </div>
       </div>
-      <div id="ag-ns-row-code-collapse-enabled" class="ag-ns-row is-switch-row" data-switch-row="codeCollapseEnabled">
+      <div id="ag-ns-row-code-collapse-enabled" class="ag-ns-row is-switch-row" data-switch-row="codeCollapseEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-codeCollapseEnabled" class="ag-ns-row-title" data-i18n="settings.codeCollapse.title">长代码块自动折叠</div>
           <div id="ag-ns-desc-codeCollapseEnabled" class="ag-ns-row-desc" data-i18n="settings.codeCollapse.desc">聊天中超过设定行数的代码块自动折叠预览，底部提供展开与复制按钮，关闭后立即恢复原样</div>
@@ -4936,7 +4894,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-code-collapse-threshold" class="ag-ns-row">
+      <div id="ag-ns-row-code-collapse-threshold" class="ag-ns-row" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-codeCollapseThreshold" class="ag-ns-row-title" data-i18n="settings.codeCollapse.thresholdTitle">代码块自动折叠行数</div>
           <div id="ag-ns-desc-codeCollapseThreshold" class="ag-ns-row-desc" data-i18n="settings.codeCollapse.thresholdDesc">超过此行数时自动折叠代码块，默认 12 行（范围 3 至 200 行）</div>
@@ -4953,7 +4911,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-turn-branch-enabled" class="ag-ns-row is-switch-row" data-switch-row="turnBranchEnabled">
+      <div id="ag-ns-row-turn-branch-enabled" class="ag-ns-row is-switch-row" data-switch-row="turnBranchEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-turnBranchEnabled" class="ag-ns-row-title">每轮消息分支到新聊天</div>
           <div id="ag-ns-desc-turnBranchEnabled" class="ag-ns-row-desc">在每轮消息工具栏注入分支菜单按钮，可将对话从指定轮次分支到新聊天，默认关闭</div>
@@ -4992,7 +4950,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-sidebar-context-menu-mode" class="ag-ns-row">
+      <div id="ag-ns-row-sidebar-context-menu-mode" class="ag-ns-row" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-sidebarContextMenuMode" class="ag-ns-row-title">侧栏会话右键菜单</div>
           <div id="ag-ns-desc-sidebarContextMenuMode" class="ag-ns-row-desc">增强用插件菜单，兼容在原生菜单追加状态与导出，原始仅保留原生菜单</div>
@@ -5049,83 +5007,23 @@ svg[hidden] {
 
   <!-- 面板与顶栏：面板模式与停靠 -->
   <div id="ag-ns-sec-panel-mode" class="ag-ns-group" data-group-area="session" data-ag-ns-subpage="session" data-ag-ns-flat-tab="panel">
-    <h2 class="ag-ns-group-title" data-i18n="ns.group.panelMode">面板模式与停靠</h2>
+    <h2 class="ag-ns-group-title">面板设置</h2>
     <div class="ag-ns-card">
-      <div id="ag-ns-row-display-mode" class="ag-ns-row">
-        <div class="ag-ns-row-text">
-          <div id="ag-ns-title-displayMode" class="ag-ns-row-title">面板显示模式</div>
-          <div id="ag-ns-desc-displayMode" class="ag-ns-row-desc">精简模式嵌入原生概览右栏只看上下文与额度，完整模式保留全部卡片与自定义模块排序</div>
-        </div>
-        <div class="ag-ns-control" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-          <div class="ag-ns-seg" role="radiogroup" aria-labelledby="ag-ns-title-displayMode" aria-describedby="ag-ns-desc-displayMode" data-ag-ns-seg="displayMode">
-            <button type="button" id="ag-ns-btn-display-mode-full" class="ag-ns-seg-btn is-active" role="radio" aria-checked="true" data-val="full" data-value="full">完整模式</button>
-            <button type="button" id="ag-ns-btn-display-mode-compact" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="compact" data-value="compact">精简模式</button>
-          </div>
-          <button type="button" id="ag-ns-btn-open-dual-mode-showcase" class="ag-ns-presets-reset" data-testid="ag-ns-open-dual-mode-showcase">对比预览双模式</button>
-        </div>
-      </div>
-
-      <div id="ag-ns-row-mode-presets" class="ag-ns-presets-card" data-testid="ag-ns-mode-presets-editor" data-editing-mode="compact">
-        <div class="ag-ns-presets-head">
-          <div class="ag-ns-row-text">
-            <div id="ag-ns-title-modePresets" class="ag-ns-row-title">编辑模式预设模块</div>
-            <div id="ag-ns-desc-modePresets" class="ag-ns-row-desc">分别为精简模式与完整模式勾选需要展示的辅助模块，两套配置互不覆盖、切换即生效</div>
-          </div>
-          <div class="ag-ns-presets-head-actions">
-            <div class="ag-ns-seg" role="tablist" data-ag-ns-preset-tabs="true">
-              <button type="button" id="ag-ns-preset-tab-compact" class="ag-ns-seg-btn is-active" role="tab" aria-selected="true" data-preset-mode="compact">精简模式预设</button>
-              <button type="button" id="ag-ns-preset-tab-full" class="ag-ns-seg-btn" role="tab" aria-selected="false" data-preset-mode="full">完整模式预设</button>
+      <div id="ag-ns-row-mode-presets" data-testid="ag-ns-mode-presets-editor" data-editing-mode="compact" hidden style="display:none">
+        <div data-ag-ns-preset-grid="true">
+          <div class="ag-ns-row is-switch-row" data-preset-feature="composerStatusBar">
+            <div class="ag-ns-row-text">
+              <div id="ag-ns-preset-name-composerStatusBar" class="ag-ns-row-title">底部状态栏</div>
+              <div id="ag-ns-preset-desc-composerStatusBar" class="ag-ns-row-desc">轮次、速度、缓存命中与额度</div>
             </div>
-            <button type="button" id="ag-ns-btn-mode-presets-reset" class="ag-ns-presets-reset" data-testid="ag-ns-mode-presets-reset">恢复默认</button>
-          </div>
-        </div>
-        <div class="ag-ns-presets-grid" data-ag-ns-preset-grid="true">
-          <div class="ag-ns-preset-item" data-preset-feature="sessionStatusPill">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-sessionStatusPill" class="ag-ns-preset-name">会话状态胶囊</span>
-              <span id="ag-ns-preset-desc-sessionStatusPill" class="ag-ns-preset-desc">标题旁表情状态与快捷归档</span>
+            <div class="ag-ns-control">
+              <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="composerStatusBar" aria-labelledby="ag-ns-preset-name-composerStatusBar" aria-describedby="ag-ns-preset-desc-composerStatusBar"></button>
             </div>
-            <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="sessionStatusPill"></button>
-          </div>
-          <div class="ag-ns-preset-item" data-preset-feature="composerStatusBar">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-composerStatusBar" class="ag-ns-preset-name">底部状态栏</span>
-              <span id="ag-ns-preset-desc-composerStatusBar" class="ag-ns-preset-desc">轮次、速度、缓存命中与额度</span>
-            </div>
-            <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="composerStatusBar"></button>
-          </div>
-          <div class="ag-ns-preset-item" data-preset-feature="topbarUsage">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-topbarUsage" class="ag-ns-preset-name">顶栏进度/额度条</span>
-              <span id="ag-ns-preset-desc-topbarUsage" class="ag-ns-preset-desc">顶部上下文占用与 5H/7D 余额</span>
-            </div>
-            <button type="button" class="ag-ns-switch is-on" role="switch" aria-checked="true" data-ag-ns-preset-sw="topbarUsage"></button>
-          </div>
-          <div class="ag-ns-preset-item" data-preset-feature="radialOrb">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-radialOrb" class="ag-ns-preset-name">快捷悬浮球</span>
-              <span id="ag-ns-preset-desc-radialOrb" class="ag-ns-preset-desc">环形快捷功能入口</span>
-            </div>
-            <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="radialOrb"></button>
-          </div>
-          <div class="ag-ns-preset-item" data-preset-feature="sessionFourViews">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-sessionFourViews" class="ag-ns-preset-name">会话内检视视图</span>
-              <span id="ag-ns-preset-desc-sessionFourViews" class="ag-ns-preset-desc">对话、上下文解剖、请求流谱与完整工作台</span>
-            </div>
-            <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="sessionFourViews"></button>
-          </div>
-          <div class="ag-ns-preset-item" data-preset-feature="profileHome">
-            <div class="ag-ns-preset-meta">
-              <span id="ag-ns-preset-name-profileHome" class="ag-ns-preset-name">个人主页与侧栏入口</span>
-              <span id="ag-ns-preset-desc-profileHome" class="ag-ns-preset-desc">独立 Token 用量主页与热力图</span>
-            </div>
-            <button type="button" class="ag-ns-switch" role="switch" aria-checked="false" data-ag-ns-preset-sw="profileHome"></button>
           </div>
         </div>
       </div>
 
-      <div id="ag-ns-row-right-pane-native-popover-entry" class="ag-ns-row is-switch-row" data-switch-row="rightPaneNativePopoverEntry">
+      <div id="ag-ns-row-right-pane-native-popover-entry" class="ag-ns-row is-switch-row" data-switch-row="rightPaneNativePopoverEntry" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-rightPaneNativePopoverEntry" class="ag-ns-row-title">内置上下文浮层右栏入口</div>
           <div id="ag-ns-desc-rightPaneNativePopoverEntry" class="ag-ns-row-desc">在客户端内置上下文浮层底部增加打开右栏会话详情的入口按钮</div>
@@ -5138,7 +5036,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-right-pane-show-recent-turns" class="ag-ns-row is-switch-row" data-switch-row="rightPaneShowRecentTurns">
+      <div id="ag-ns-row-right-pane-show-recent-turns" class="ag-ns-row is-switch-row" data-switch-row="rightPaneShowRecentTurns" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-rightPaneShowRecentTurns" class="ag-ns-row-title">右栏显示近期相邻轮次</div>
           <div id="ag-ns-desc-rightPaneShowRecentTurns" class="ag-ns-row-desc">在右栏会话详情首屏展示最近数轮同口径变化、独立缓存读取与消息跳转按钮</div>
@@ -5164,7 +5062,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-panel-dock-mode" class="ag-ns-row">
+      <div id="ag-ns-row-panel-dock-mode" class="ag-ns-row" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-panelDockMode" class="ag-ns-row-title" data-i18n="ns.panelDockMode.title">面板显示位置</div>
           <div id="ag-ns-desc-panelDockMode" class="ag-ns-row-desc" data-i18n="ns.panelDockMode.desc">切换详情面板打开时的承载容器</div>
@@ -5178,7 +5076,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-aux-coexist-mode" class="ag-ns-row">
+      <div id="ag-ns-row-aux-coexist-mode" class="ag-ns-row" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-auxCoexistMode" class="ag-ns-row-title">辅助栏布局模式</div>
           <div id="ag-ns-desc-auxCoexistMode" class="ag-ns-row-desc">在标签页与并排布局之间切换，并与辅助栏顶栏保持同步</div>
@@ -5191,18 +5089,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-aux-layout-shortcut" class="ag-ns-row">
-        <div class="ag-ns-row-text">
-          <div id="ag-ns-title-auxLayoutShortcut" class="ag-ns-row-title">布局切换快捷键</div>
-          <div id="ag-ns-desc-auxLayoutShortcut" class="ag-ns-row-desc">无辅助栏时按下该组合键在标签页与并排之间切换，点击输入框后按下新组合键即可修改</div>
-        </div>
-        <div class="ag-ns-control ag-ns-control-nowrap">
-          <input type="text" id="ag-ns-input-auxLayoutShortcut" class="ag-ns-input" readonly value="Ctrl+Alt+L" data-ag-ns-shortcut="auxLayoutShortcut" aria-labelledby="ag-ns-title-auxLayoutShortcut" aria-describedby="ag-ns-desc-auxLayoutShortcut" style="width:120px;text-align:center;font-family:monospace;cursor:pointer" />
-          <button type="button" id="ag-ns-btn-reset-auxLayoutShortcut" class="ag-ns-btn" data-ag-ns-shortcut-reset="auxLayoutShortcut">恢复默认</button>
-        </div>
-      </div>
-
-      <div class="ag-ns-row" id="ag-ns-row-quick-actions">
+      <div class="ag-ns-row" id="ag-ns-row-quick-actions" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div class="ag-ns-row-title" data-i18n="settings.quickActions.title">当前会话快捷操作条</div>
           <div id="ag-ns-dock-feedback" class="ag-ns-row-desc" data-i18n="settings.quickActions.desc">一行完成打开、复制与跳转</div>
@@ -5218,7 +5105,7 @@ svg[hidden] {
   </div>
 
   <!-- 侧栏与对话：底栏与回复统计 -->
-  <div id="ag-ns-sec-bottombar" class="ag-ns-group" data-group-area="bottombar" data-ag-ns-subpage="bottombar" data-ag-ns-flat-tab="sidebar" hidden>
+  <div id="ag-ns-sec-bottombar" class="ag-ns-group" data-group-area="bottombar" data-ag-ns-subpage="bottombar" data-ag-ns-flat-tab="panel">
     <h2 class="ag-ns-group-title" data-i18n="ns.group.bottombar">底栏</h2>
     <div class="ag-ns-card">
       <div id="ag-ns-row-show-composer-bar" class="ag-ns-row is-switch-row" data-switch-row="showComposerBar">
@@ -5237,7 +5124,7 @@ svg[hidden] {
       <div id="ag-ns-row-hover-cards" class="ag-ns-row is-switch-row" data-switch-row="hoverCardsEnabled">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-hoverCardsEnabled" class="ag-ns-row-title" data-i18n="settings.hoverCards.label">悬停详情卡片</div>
-          <div id="ag-ns-desc-hoverCardsEnabled" class="ag-ns-row-desc" data-i18n="settings.hoverCards.desc">鼠标悬停在输入框底栏指标与回复汇总脚标上时弹出浮窗卡片，精简与完整模式通用</div>
+          <div id="ag-ns-desc-hoverCardsEnabled" class="ag-ns-row-desc">鼠标悬停在输入框底栏指标与回复汇总脚标上时弹出浮窗卡片</div>
         </div>
         <div class="ag-ns-control">
           <div class="ag-ns-switch-wrap">
@@ -5247,7 +5134,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-radial-bottombar" class="ag-ns-row is-switch-row" data-switch-row="radialBottombar">
+      <div id="ag-ns-row-radial-bottombar" class="ag-ns-row is-switch-row" data-switch-row="radialBottombar" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-radialBottombar" class="ag-ns-row-title" data-i18n="settings.radial.bottombar.title">底栏径向展开</div>
           <div id="ag-ns-radialBottombar-desc" class="ag-ns-row-desc" data-i18n="ns.radialBottombar.desc">点击底栏上下文入口原地收缩为正圆并向上展开 180° 扇形</div>
@@ -5273,11 +5160,25 @@ svg[hidden] {
           </div>
         </div>
       </div>
+
+      <div id="ag-ns-row-bar-font-scale" class="ag-ns-row">
+        <div class="ag-ns-row-text">
+          <div id="ag-ns-title-barFontScale" class="ag-ns-row-title" data-i18n="ns.barFontScale.title">底栏与回复尾标字号</div>
+          <div id="ag-ns-desc-barFontScale" class="ag-ns-row-desc" data-i18n="ns.barFontScale.desc">调节底栏状态条与助手回复尾部统计的字号档位</div>
+        </div>
+        <div class="ag-ns-control">
+          <div class="ag-ns-seg" role="radiogroup" aria-labelledby="ag-ns-title-barFontScale" aria-describedby="ag-ns-desc-barFontScale" data-ag-ns-seg="barFontScale">
+            <button type="button" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="compact" data-i18n="ns.barFontScale.compact">紧凑</button>
+            <button type="button" class="ag-ns-seg-btn is-active" role="radio" aria-checked="true" data-val="standard" data-i18n="ns.barFontScale.standard">标准</button>
+            <button type="button" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="large" data-i18n="ns.barFontScale.large">放大</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- 悬浮圆环（归属顶栏与胶囊子页） -->
-  <div id="ag-ns-sec-floating" class="ag-ns-group" data-group-area="floating" data-ag-ns-subpage="topbar" data-ag-ns-flat-tab="visual" hidden>
+  <div id="ag-ns-sec-floating" class="ag-ns-group" data-group-area="floating" data-ag-ns-subpage="topbar" data-ag-ns-flat-tab="visual" hidden style="display:none">
     <h2 class="ag-ns-group-title" data-i18n="ns.group.floating">悬浮圆环</h2>
     <div class="ag-ns-card">
       <div id="ag-ns-row-radial-orb" class="ag-ns-row is-switch-row" data-switch-row="radialOrb">
@@ -5315,26 +5216,12 @@ svg[hidden] {
       <div id="ag-ns-row-speed-display-mode" class="ag-ns-row">
         <div class="ag-ns-row-text">
           <div id="ag-ns-title-speedDisplayMode" class="ag-ns-row-title" data-i18n="ns.speedMode.title">实时速度显示口径</div>
-          <div id="ag-ns-desc-speedDisplayMode" class="ag-ns-row-desc" data-i18n="ns.speedMode.desc">切换顶栏、当前会话与回复尾标的速率口径，独立速度对比页口径保持不变</div>
+          <div id="ag-ns-desc-speedDisplayMode" class="ag-ns-row-desc">切换底栏状态条与回复尾标的速率计算口径</div>
         </div>
         <div class="ag-ns-control">
           <div class="ag-ns-seg" role="radiogroup" aria-labelledby="ag-ns-title-speedDisplayMode" aria-describedby="ag-ns-desc-speedDisplayMode" data-ag-ns-seg="speedDisplayMode">
             <button type="button" class="ag-ns-seg-btn is-active" role="radio" aria-checked="true" data-val="stream" data-i18n="ns.speedMode.streaming">累计流式</button>
             <button type="button" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="e2e" data-i18n="ns.speedMode.e2e">端到端</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="ag-ns-row-bar-font-scale" class="ag-ns-row">
-        <div class="ag-ns-row-text">
-          <div id="ag-ns-title-barFontScale" class="ag-ns-row-title" data-i18n="ns.barFontScale.title">底栏与回复尾标字号</div>
-          <div id="ag-ns-desc-barFontScale" class="ag-ns-row-desc" data-i18n="ns.barFontScale.desc">调节底栏状态条与助手回复尾部统计的字号档位</div>
-        </div>
-        <div class="ag-ns-control">
-          <div class="ag-ns-seg" role="radiogroup" aria-labelledby="ag-ns-title-barFontScale" aria-describedby="ag-ns-desc-barFontScale" data-ag-ns-seg="barFontScale">
-            <button type="button" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="compact" data-i18n="ns.barFontScale.compact">紧凑</button>
-            <button type="button" class="ag-ns-seg-btn is-active" role="radio" aria-checked="true" data-val="standard" data-i18n="ns.barFontScale.standard">标准</button>
-            <button type="button" class="ag-ns-seg-btn" role="radio" aria-checked="false" data-val="large" data-i18n="ns.barFontScale.large">放大</button>
           </div>
         </div>
       </div>
@@ -5352,7 +5239,7 @@ svg[hidden] {
         </div>
       </div>
 
-      <div id="ag-ns-row-composer-draft-persistence" class="ag-ns-row is-switch-row" data-switch-row="composerDraftPersistenceEnabled">
+      <div id="ag-ns-row-composer-draft-persistence" class="ag-ns-row is-switch-row" data-switch-row="composerDraftPersistenceEnabled" hidden style="display:none">
         <div class="ag-ns-row-text">
           <div class="ag-draft-heading"><div id="ag-ns-title-composerDraftPersistenceEnabled" class="ag-ns-row-title">未发送草稿恢复</div>
             <button type="button" class="ag-ns-help-anchor" id="ag-ns-draft-about" aria-labelledby="ag-ns-title-composerDraftPersistenceEnabled" popovertarget="ag-ns-draft-info" aria-details="ag-ns-draft-info"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.05"/></svg></button>
@@ -5557,7 +5444,7 @@ svg[hidden] {
   </div>
 
   <!-- 实验功能 · 额外消耗额度（归属会话与面板子页） -->
-  <div id="ag-ns-sec-experimental" class="ag-ns-group" data-group-area="experimental" data-ag-ns-subpage="session" data-ag-ns-flat-tab="visual" hidden>
+  <div id="ag-ns-sec-experimental" class="ag-ns-group" data-group-area="experimental" data-ag-ns-subpage="session" data-ag-ns-flat-tab="visual" hidden style="display:none">
     <h2 class="ag-ns-group-title" data-i18n="ns.group.experimental">实验功能 · 额外消耗额度</h2>
     <div class="ag-ns-card">
       <div id="ag-ns-row-next-prompt" class="ag-ns-row is-switch-row" data-switch-row="nextPromptEnabled">
@@ -7534,6 +7421,7 @@ svg[hidden] {
   }
 
   function bindLiquidGlassPillTabs(trackEl, options) {
+    return { sync: function () {}, update: function () {}, destroy: function () {} };
     if (!trackEl) return null;
     if (trackEl._agGlassPillCtrl) {
       // 已绑定时仅合并关键回调，保证 onSelect / containClicks 不因调用顺序丢失
@@ -8977,26 +8865,6 @@ svg[hidden] {
       });
     }
 
-    if (flatTabsNav) {
-      bindLiquidGlassPillTabs(flatTabsNav, {
-        itemSelector: '.ag-ns-flat-tab',
-        pillClass: 'ag-ns-glass-pill',
-        readyTrackClass: 'has-glass-pill',
-        containClicks: true,
-        ghostGuard: true,
-        // D4：指针选中不再派发合成 btn.click()，直接调用内部导航，且已延后到原生 click 周期之后
-        onSelect: function (btn) {
-          var tabId = btn && btn.getAttribute ? btn.getAttribute('data-ag-ns-flat-trigger') : '';
-          if (!tabId) return;
-          try { btn.focus({ preventScroll: true }); } catch (e) { }
-          navigateFlatTab(tabId);
-        }
-      });
-      var attachFlatHover = resolveSettingsMagneticGlider();
-      if (attachFlatHover) {
-        try { attachFlatHover(flatTabsNav, '.ag-ns-flat-tab', { activePill: false }); } catch (e) { }
-      }
-    }
     syncSettingsRangeSliders(root);
 
     for (var fi = 0; fi < flatTabBtns.length; fi++) {
@@ -9010,13 +8878,10 @@ svg[hidden] {
           var next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : (tabs.indexOf(btn) + step + tabs.length) % tabs.length;
           event.preventDefault();
           event.stopPropagation();
-          // 不再合成 click 冒泡到宿主，直接内部导航
           navigateFlatTab(tabs[next].getAttribute('data-ag-ns-flat-trigger'));
           tabs[next].focus({ preventScroll: true });
         });
-        // 仅服务键盘 Enter/Space（detail===0）与无指针环境；可信指针 click 已在 window 捕获阶段吸收
-        btn.addEventListener('click', function (event) {
-          if (event && event.isTrusted && event.detail > 0) return;
+        btn.addEventListener('click', function () {
           navigateFlatTab(btn.getAttribute('data-ag-ns-flat-trigger'));
         });
       })(flatTabBtns[fi]);
@@ -9166,9 +9031,7 @@ svg[hidden] {
           },
           onSelect: function (btn) { emitSegChange(btn); }
         });
-        // 只服务键盘 Enter/Space 与合成 click（detail===0）；可信指针 click 已由 window 吸收器吞掉并走 onSelect
         group.addEventListener('click', function (e) {
-          if (e && e.isTrusted && e.detail > 0) return;
           var btn = e.target && e.target.closest ? e.target.closest('.ag-ns-seg-btn') : null;
           emitSegChange(btn);
         });

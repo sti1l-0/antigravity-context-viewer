@@ -9615,27 +9615,6 @@
       activeListeners.add({ target: quotaBtn, type: 'click', fn: onQuotaClick });
       frag.appendChild(quotaBtn);
 
-      // 当右栏概览未挂载时，顶栏提供显式兜底「完整」入口确保任何场景均可一键恢复完整模式
-      if (!overviewMounted) {
-        frag.appendChild(mk('span', 'ag-ctb-sep'));
-        const fullBtn = mk('button', 'ag-ctb-btn ag-ctb-full', copy.topbarFullBtn);
-        fullBtn.type = 'button';
-        fullBtn.setAttribute('data-testid', 'ag-compact-topbar-switch-full');
-        fullBtn.title = copy.topbarFullTitle;
-        const onFullPreventFocus = (ev) => { ev?.preventDefault?.(); };
-        const onFullClick = () => {
-          try { fullBtn?.blur?.(); } catch { }
-          try { opts.onSwitchToFull?.(); } catch { }
-        };
-        fullBtn.addEventListener('pointerdown', onFullPreventFocus);
-        fullBtn.addEventListener('mousedown', onFullPreventFocus);
-        fullBtn.addEventListener('click', onFullClick);
-        activeListeners.add({ target: fullBtn, type: 'pointerdown', fn: onFullPreventFocus });
-        activeListeners.add({ target: fullBtn, type: 'mousedown', fn: onFullPreventFocus });
-        activeListeners.add({ target: fullBtn, type: 'click', fn: onFullClick });
-        frag.appendChild(fullBtn);
-      }
-
       if (typeof hostEl.replaceChildren === 'function') hostEl.replaceChildren(frag);
       else { hostEl.innerHTML = ''; hostEl.appendChild(frag); }
       return { mounted: true, rendered: true };

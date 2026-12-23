@@ -107,7 +107,37 @@ function buildRenderer(options = {}) {
       ? path.resolve(process.env.AG_RENDERER_OUT)
       : path.join(effRootDir, isIdeTarget ? 'meter-renderer-ide.js' : path.join('lib', 'meter-renderer.js')));
 
-  const shouldIncludeModule = (fileName) => !(isIdeTarget && IDE_EXCLUDED_RENDERER_MODULES.has(fileName));
+  const CUSTOM_DISABLED_MODULES = new Set([
+    'composer-glow.js',
+    'typing-prediction-fx.js',
+    'typing-predictor.js',
+    'dynamic-bg.js',
+    'community-lounge.js',
+    'full-session-panel.js',
+    'next-prompt.js',
+    'next-prompt-alignment.js',
+    'next-prompt-particles.js',
+    'orb-positioning.js',
+    'insights-and-views.js',
+    'quota-activity.js',
+    'model-speed-compare.js',
+    'plan-page-redesign.js',
+    'context-menu-hub.js',
+    'media-lightbox.js',
+    'code-block-collapse.js',
+    'composer-drafts.js',
+    'turn-branch.js',
+    'work-steps-translator.js',
+    'quick-issue-pr-portal.js',
+    'star-founder-badge.js',
+    'sidebar-quick-pin.js',
+    'sidebar-status.js',
+    'sidebar-account.js',
+    'session-export.js',
+    'aux-file-tabs.js',
+    'aux-quick-switch.js'
+  ]);
+  const shouldIncludeModule = (fileName) => !CUSTOM_DISABLED_MODULES.has(fileName) && !(isIdeTarget && IDE_EXCLUDED_RENDERER_MODULES.has(fileName));
 
   const pkg = JSON.parse(fs.readFileSync(path.join(effRootDir, 'package.json'), 'utf8'));
   const meterVersion = pkg.version || '0.8.5';
@@ -123,7 +153,9 @@ function buildRenderer(options = {}) {
       .replace(/^[ \t]+/gm, '')
       .replace(/\n{2,}/g, '\n')
       .trim()
-    : rawStyles;
+    : rawStyles
+      .replace(/\/\* === BEGIN FSP_PROTO_CSS === \*\/[\s\S]*?\/\* === END FSP_PROTO_CSS === \*\//g, '')
+      .trim();
   let template = readVerifiedRendererSource(effSrcDir, 'template.html').trim();
   template = template.replace(/(<span id="v"[^>]*>)[^<]*(<\/span>)/g, `$1${displayVersion}$2`);
   template = template.replace(/(<span id="v-tokens"[^>]*>)[^<]*(<\/span>)/g, `$1${displayVersion}$2`);
@@ -202,10 +234,6 @@ function buildRenderer(options = {}) {
   const sidebarAccount = shouldIncludeModule('sidebar-account.js') ? readVerifiedRendererSource(effSidebarAccountDir, 'sidebar-account.js').trim() : '';
   if (!contextSettingsUi) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effSrcDir, 'context-settings-ui.js'));
   if (!isIdeTarget && !hostSettings) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effSrcDir, 'host-settings.js'));
-  if (!isIdeTarget && !composerGlow) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effComposerGlowDir, 'composer-glow.js'));
-  if (!isIdeTarget && !typingPredictionFx) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effTypingPredictionFxDir, 'typing-prediction-fx.js'));
-  if (!isIdeTarget && !dynamicBg) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effDynamicBgDir, 'dynamic-bg.js'));
-  if (!isIdeTarget && !sidebarAccount) throw new Error('[构建中止] 必需渲染模块为空: ' + path.join(effSrcDir, 'sidebar-account.js'));
   const trendPulse = readVerifiedRendererSource(effSrcDir, 'trend-pulse.js').trim();
   const contextInspector = readVerifiedRendererSource(effSrcDir, 'context-inspector.js').trim();
   const effKernelXrayDir = fs.existsSync(path.join(effSrcDir, 'kernel-xray.js')) ? effSrcDir : srcDir;
@@ -265,10 +293,10 @@ function buildRenderer(options = {}) {
     };
     const darkLogoUri = readInlineAssetDataUri('brand-logo-dark-48.png', 'image/png');
     const lightLogoUri = readInlineAssetDataUri('brand-logo-light-48.png', 'image/png');
-    const showcaseCompactDarkUri = readInlineAssetDataUri('showcase-compact-dark.webp', 'image/webp');
-    const showcaseCompactLightUri = readInlineAssetDataUri('showcase-compact-light.webp', 'image/webp');
-    const showcaseFullDarkUri = readInlineAssetDataUri('showcase-full-dark.webp', 'image/webp');
-    const showcaseFullLightUri = readInlineAssetDataUri('showcase-full-light.webp', 'image/webp');
+    const showcaseCompactDarkUri = '';
+    const showcaseCompactLightUri = '';
+    const showcaseFullDarkUri = '';
+    const showcaseFullLightUri = '';
     compactRightPane = compactRightPane
       .replace("/* @INSERT_BRAND_LOGO_DARK */ ''", () => JSON.stringify(darkLogoUri))
       .replace("/* @INSERT_BRAND_LOGO_LIGHT */ ''", () => JSON.stringify(lightLogoUri))

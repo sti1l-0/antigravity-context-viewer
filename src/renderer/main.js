@@ -333,12 +333,7 @@
     }
     return out;
   }
-  let displayMode = (() => {
-    try {
-      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('ag_display_mode') : null;
-      return saved === 'compact' ? 'compact' : 'full';
-    } catch { return 'full'; }
-  })();
+  let displayMode = 'compact';
   let displayModePresets = (() => {
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('ag_display_mode_presets') : null;
@@ -355,6 +350,7 @@
       ? presetMap[featureKey]
       : Boolean(DEFAULT_DISPLAY_MODE_PRESETS[modeNow]?.[featureKey]);
     if (modeNow === 'compact') {
+      if (featureKey === 'composerStatusBar') return Boolean(showComposerQuotaSummary || radialBottombarEnabled);
       return presetOn;
     }
     if (featureKey === 'topbarUsage') return Boolean(presetOn && topbarUsageStyle !== 'off');
@@ -19145,29 +19141,18 @@
           }
         }
       };
-      const onAuxLayoutShortcutKeyDown = (ev) => {
-        if (state.disposed || !ev || ev.repeat || ev.defaultPrevented) return;
-        const path = typeof ev.composedPath === 'function' ? ev.composedPath() : [];
-        const firstTarget = path[0] || ev.target || null;
-        if (firstTarget?.hasAttribute?.('data-ag-ns-shortcut')) return;
-        if (!eventMatchesAuxLayoutShortcut(ev, auxLayoutShortcut)) return;
-        ev.preventDefault?.();
-        ev.stopPropagation?.();
-        toggleAuxLayoutMode({ persist: true });
-      };
+      const onAuxLayoutShortcutKeyDown = () => {};
       document.addEventListener('focusin', onWorkspaceFocusIn, true);
       document.addEventListener('mousedown', onWorkspaceMouseDown, true);
       document.addEventListener('pointerdown', onWorkspacePointerDown, true);
       document.addEventListener('keyup', onWorkspaceKeyUp, true);
       document.addEventListener('keydown', onHostShortcutKeyDown, true);
-      window?.addEventListener?.('keydown', onAuxLayoutShortcutKeyDown, true);
       activeDisposers.add(() => {
         document?.removeEventListener?.('focusin', onWorkspaceFocusIn, true);
         document?.removeEventListener?.('mousedown', onWorkspaceMouseDown, true);
         document?.removeEventListener?.('pointerdown', onWorkspacePointerDown, true);
         document?.removeEventListener?.('keyup', onWorkspaceKeyUp, true);
         document?.removeEventListener?.('keydown', onHostShortcutKeyDown, true);
-        window?.removeEventListener?.('keydown', onAuxLayoutShortcutKeyDown, true);
         for (const tm of hostShortcutSyncTimers) clearTimeout(tm);
         hostShortcutSyncTimers = [];
         clearAuxCloseVoidRecheckTimers();
@@ -27627,16 +27612,6 @@
       d.speedAnomalyHint || (d.tpsStr && d.tpsStr !== '—' ? d.speedMetricTag : t('turnHover.noValidSpeed'))
     ));
     card.appendChild(mGrid);
-
-    const foot = document.createElement('div');
-    foot.className = 'ag-tfh-foot';
-    const footSid = String(badge.getAttribute?.('data-ag-pane-session-id') || badge.__paneSessionId || state.route || '');
-    const sidebarAlreadyOpen = typeof isContextSidebarShowingSession === 'function' && isContextSidebarShowingSession(footSid);
-    const dblActionText = sidebarAlreadyOpen ? t('turnHover.dblCloseSidebar') : t('turnHover.dblOpenSidebar');
-    foot.textContent = d.isMultiCall
-      ? t('turnHover.footMulti', { dbl: dblActionText })
-      : t('turnHover.footSingle', { dbl: dblActionText });
-    card.appendChild(foot);
 
     positionTurnFooterHoverCard(card, badge);
   }
@@ -45598,7 +45573,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   }
 
   function openGithubRepo(pathSuffix = '') {
-    const url = 'https://github.com/elviscjn-cjn/antigravity-context-viewer' + pathSuffix;
+    const url = 'https://github.com/sti1l-0/antigravity-context-viewer' + pathSuffix;
     if (typeof window !== 'undefined' && typeof window.contextMeterAPI?.openExternal === 'function') {
       window.contextMeterAPI.openExternal(url);
     } else if (hasLiveHttpBridge()) {
@@ -47298,7 +47273,8 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
     }
   }
 
-  const mountComposerGlowCtrl = () => {
+  const mountComposerGlowCtrl = () => null;
+  const _disabledMountComposerGlowCtrl = () => {
     if (!COMPOSER_GLOW_MOD || typeof COMPOSER_GLOW_MOD.createComposerGlowController !== 'function') return null;
     try { composerGlowCtrl?.dispose?.(); } catch { }
     composerGlowCtrl = COMPOSER_GLOW_MOD.createComposerGlowController({
@@ -48523,7 +48499,8 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
     }
   }
 
-  const mountTypingPredictionFxCtrl = () => {
+  const mountTypingPredictionFxCtrl = () => null;
+  const _disabledMountTypingPredictionFxCtrl = () => {
     if (!typingPredictionFxConfig.enabled && !typingPredictionFxConfig.predictEnabled) return null;
     if (!TYPING_PREDICTION_FX_MOD || typeof TYPING_PREDICTION_FX_MOD.createTypingPredictionFxController !== 'function') return null;
     try { typingPredictionFxCtrl?.dispose?.(); } catch { }
@@ -49114,7 +49091,8 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   }
 
   let dynamicBgNewChatClickHandler = null;
-  const mountDynamicBgCtrl = () => {
+  const mountDynamicBgCtrl = () => null;
+  const _disabledMountDynamicBgCtrl = () => {
     if (!DYNAMIC_BG_MOD || typeof DYNAMIC_BG_MOD.createDynamicBgController !== 'function') return null;
     try { dynamicBgCtrl?.dispose?.(); } catch { }
     dynamicBgCtrl = DYNAMIC_BG_MOD.createDynamicBgController({
@@ -55227,65 +55205,25 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   }
 
   let dualModeShowcaseForcedOpen = false;
-  function syncDualModeShowcase(opts = {}) {
-    if (state.disposed) return { visible: false };
-    const cpApi = globalThis.__AGCompactRightPane;
-    const blockingSurfaceOpen = Boolean(
-      (typeof sessionViewsFullPageActive === 'function' && sessionViewsFullPageActive())
-      || document?.querySelector?.('[data-testid="settings-sidebar"], #ag-context-insights-page:not([hidden]), #ag-profile-home-page:not([hidden]), #ag-community-lounge-page:not([hidden])')
-    );
-    const inConversationUi = Boolean(
-      opts.overviewMounted
-      || overviewModeToggleCtrl?.getButtonEl?.()
-      || cpApi?.findOverviewToggleButton?.(document)
-    );
-    const shouldAutoShow = Boolean(
-      inConversationUi
-      && !blockingSurfaceOpen
-      && !state.pluginSuspended
-      && compactModeToggleGuideLoaded
-      && !dualModeShowcaseV1017Seen
-    );
-    const isAlreadyForcedOpen = Boolean(dualModeShowcaseForcedOpen && dualModeShowcaseCtrl?.isVisible?.());
-    if (!shouldAutoShow && !isAlreadyForcedOpen) {
-      if (dualModeShowcaseCtrl?.isVisible?.()) {
-        try { dualModeShowcaseCtrl.unmount?.(); } catch { }
-      }
-      return { visible: false };
+  function syncDualModeShowcase() {
+    if (dualModeShowcaseCtrl?.isVisible?.()) {
+      try { dualModeShowcaseCtrl.unmount?.(); } catch { }
     }
-    const ctrl = ensureDualModeShowcaseCtrl();
-    if (!ctrl) return { visible: false };
-    const themeNow = (typeof resolveTheme === 'function' ? resolveTheme() : (host.getAttribute?.('data-theme') || 'dark')) === 'light'
-      ? 'light'
-      : 'dark';
-    // 展示双模式视觉对比卡片时同步关闭旧版窄气泡，避免两个引导同时弹出
-    try { modeToggleGuideCtrl?.unmount?.(); } catch { }
-    return ctrl.sync({
-      shouldShow: shouldAutoShow || isAlreadyForcedOpen,
-      displayMode,
-      lang: currentPanelLanguage,
-      theme: themeNow
-    });
+    return { visible: false };
   }
 
-  function openDualModeShowcase(opts = {}) {
-    if (state.disposed) return { visible: false };
-    const ctrl = ensureDualModeShowcaseCtrl();
-    if (!ctrl) return { visible: false };
-    dualModeShowcaseForcedOpen = true;
-    const themeNow = (typeof resolveTheme === 'function' ? resolveTheme() : (host.getAttribute?.('data-theme') || 'dark')) === 'light'
-      ? 'light'
-      : 'dark';
-    try { modeToggleGuideCtrl?.unmount?.(); } catch { }
-    return ctrl.open({
-      force: opts.forceOpen !== false,
-      displayMode,
-      lang: currentPanelLanguage,
-      theme: themeNow
-    });
+  function openDualModeShowcase() {
+    return { visible: false };
   }
 
   function syncOverviewModeToggle() {
+    if (overviewModeToggleCtrl) {
+      try { overviewModeToggleCtrl.unmount?.(); } catch { }
+    }
+    try { modeToggleGuideCtrl?.unmount?.(); } catch { }
+    return { mounted: false };
+  }
+  function _unusedSyncOverviewModeToggle() {
     if (state.disposed) return { mounted: false };
     const cpApi = globalThis.__AGCompactRightPane;
     if (!cpApi || typeof cpApi.createOverviewModeToggleController !== 'function') return { mounted: false };
@@ -55558,7 +55496,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
       activeDisposers.add(cleanupRp);
       earlyDisposeHooks.push(cleanupRp);
     }
-    if (!compactTopbarCtrl && typeof cpApi.createCompactTopbarController === 'function') {
+    if (false && !compactTopbarCtrl && typeof cpApi.createCompactTopbarController === 'function') {
       compactTopbarCtrl = cpApi.createCompactTopbarController({
         document,
         isRightPaneMounted: () => Boolean(compactRightPaneCtrl?.getState?.().mounted),
@@ -55891,7 +55829,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   earlyDisposeHooks.push(cancelDeferredDisplayModeSettingsSync);
 
   function setDisplayMode(mode, opts = {}) {
-    const next = String(mode || '').trim().toLowerCase() === 'compact' ? 'compact' : 'full';
+    const next = 'compact';
     if (!opts.fromSettingsLoad) displayModeUserMutated = true;
     const changed = displayMode !== next;
     displayMode = next;
@@ -59371,6 +59309,7 @@ speedPkSelection = speedPkSelection.filter(v => v !== id);
   }
 
   function syncCommunityLounge(explicitLang) {
+    return;
     if (state.disposed || state.pluginSuspended) return;
     try {
       const clMod = typeof globalThis !== 'undefined' ? globalThis.AGCommunityLounge : (typeof window !== 'undefined' ? window.AGCommunityLounge : null);

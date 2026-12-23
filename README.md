@@ -4,8 +4,24 @@
     <source media="(prefers-color-scheme: light)" srcset="assets/icon-light.png" />
     <img src="assets/icon-dark.png" alt="Antigravity Context Viewer" width="64" valign="middle" />
   </picture>
-  &nbsp;Antigravity Context Viewer
+  &nbsp;Antigravity Context Viewer (Slim Fork)
 </h1>
+
+> **Fork & 精简定制说明 / Custom Slim Fork Notice**
+>
+> 本项目 Fork 并修改自上游开源项目 [**elviscjn-cjn/antigravity-context-viewer**](https://github.com/elviscjn-cjn/antigravity-context-viewer)（基于 `v1.1.3`）。
+> 为降低客户端卡顿、聚焦核心的上下文与额度监控体验，本分支做了以下删减与优化（渲染层产物 `lib/meter-renderer.js` 从 **27.24 MB** 精简至 **20.45 MB**）：
+>
+> - **仅保留精简模式**：移除完整模式（Full Studio 12 卡面板）、双模式对比引导弹窗、模式切换按钮及布局切换快捷键（`Ctrl+Alt+L`）。
+> - **移除外观光效与「视觉与预测」整块**：彻底关闭并裁剪输入框流光（`composer-glow`）、打字预测光效（`typing-prediction-fx` / `typing-predictor`）、动态光学背景（`dynamic-bg`）、下一句预测与粒子动效（`next-prompt*`）、悬浮球（`orb-positioning`）。
+> - **移除顶栏、社区与冗余高频监听模块**：移除顶栏胶囊/数字条、社区讨论（`community-lounge`）、Star 徽章与快捷 Issue/PR 入口、侧栏扩展与会话导出（`sidebar-*`、`session-export`、`aux-*`）、历史洞察/测速/套餐重绘（`insights-and-views`、`quota-activity`、`model-speed-compare`、`plan-page-redesign`），以及右键菜单、图片灯箱、代码块折叠、草稿恢复、对话分支、工作步骤翻译等高频 DOM 监听模块。
+> - **设置页精简与去透镜美化**：
+>   - 全局移除所有液态玻璃流光与透镜动画，改为清爽的扁平分段控件。
+>   - 顶部导航重排为 4 等分：**面板与底栏** / **统计与额度** / **压缩与内核** / **语言与关于**。
+>   - 合并重复的底栏开关，将「底栏与回复尾标字号」归入「面板与底栏」，移除已删功能残留的死开关、底栏径向展开以及悬停卡片底部失效的「点击查看详情」栏。
+> - **更新检测渠道切换**：将插件内置的更新检测与仓库链接指向本 Fork（`sti1l-0/antigravity-context-viewer`）。
+
+---
 
 <p align="center">
   <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/stargazers"><img src="https://img.shields.io/github/stars/elviscjn-cjn/antigravity-context-viewer?style=flat-square&amp;label=%E2%98%85&amp;color=3375cb" alt="GitHub Stars" /></a>
